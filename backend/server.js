@@ -9,7 +9,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-
+console.log(process.env.MONGO_URI);
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected"))
@@ -37,7 +37,6 @@ app.post("/api/activities", async (req, res) => {
   }
 });
 
-// Activity дэлгэрэнгүй (нэг activity татах)
 app.get("/api/activities/:id", async (req, res) => {
   try {
     const activity = await Activity.findById(req.params.id);
@@ -48,7 +47,6 @@ app.get("/api/activities/:id", async (req, res) => {
   }
 });
 
-// Activity-д нэгдэх / гарах
 app.post("/api/activities/:id/join", async (req, res) => {
   try {
     const { member, action } = req.body; // action: "join" | "leave"
@@ -70,7 +68,6 @@ app.post("/api/activities/:id/join", async (req, res) => {
   }
 });
 
-// Comment нэмэх
 app.post("/api/activities/:id/comments", async (req, res) => {
   try {
     const activity = await Activity.findById(req.params.id);
