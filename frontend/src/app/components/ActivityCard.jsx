@@ -12,7 +12,6 @@ export function ActivityCard({ activity, onClick }) {
       className="group bg-card rounded-2xl overflow-hidden border border-border hover:shadow-xl transition-all cursor-pointer"
       onClick={onClick}
     >
-      {/* Image */}
       <div className="relative h-48 overflow-hidden bg-muted">
         <div
           className="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-300"
@@ -35,7 +34,6 @@ export function ActivityCard({ activity, onClick }) {
         </button>
       </div>
 
-      {/* Body */}
       <div className="p-4">
         <h3 className="font-semibold text-lg mb-3 group-hover:text-primary transition-colors line-clamp-2">
           {activity.title}
@@ -54,7 +52,6 @@ export function ActivityCard({ activity, onClick }) {
           </div>
         </div>
 
-        {/* Progress bar */}
         <div className="mb-4">
           <div className="flex items-center justify-between text-sm mb-2">
             <div className="flex items-center gap-2 text-muted-foreground">
